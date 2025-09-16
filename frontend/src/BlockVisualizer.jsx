@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import './BlockVisualizer.css';
 
 export default function BlockVisualizer() {
   const [blocks, setBlocks] = useState([]);
@@ -17,39 +18,34 @@ export default function BlockVisualizer() {
     fetchBlocks();
   }, []);
 
+  const renderTx = (t, i) => (
+    <div key={i} className="tx-item">
+      <div><strong>From:</strong> {t.from.slice(0, 10)}...</div>
+      <div><strong>To:</strong> {t.to ? t.to.slice(0, 10) : "Contract"}</div>
+      <div><strong>Tx Hash:</strong> {t.hash ? t.hash.slice(0, 16) + "..." : "N/A"}</div>
+      {t.ciphertext && (
+        <div><strong>Ciphertext:</strong> {t.ciphertext.slice(0, 24)}...</div>
+      )}
+    </div>
+  );
+
   return (
-    <div style={{ display: "flex", alignItems: "center", padding: "20px", overflowX: "auto" }}>
+    <div className="visualizer">
       {blocks.map((b, idx) => (
         <React.Fragment key={b.number}>
-          <div
-            style={{
-              border: "2px solid #4caf50",
-              borderRadius: "8px",
-              padding: "15px",
-              minWidth: "200px",
-              textAlign: "left",
-              backgroundColor: "#e8f5e9",
-              boxShadow: "2px 2px 5px rgba(0,0,0,0.2)"
-            }}
-          >
+          <div className="block-card">
             <div><strong>Block:</strong> {b.number}</div>
             <div><strong>Hash:</strong> {b.hash.slice(0, 16)}...</div>
             {b.txs.length > 0 ? (
-              <div>
-                <strong>Txs:</strong>
-                {b.txs.map((t, i) => (
-                  <div key={i} style={{ fontSize: "12px" }}>
-                    {t.from.slice(0,6)} → {t.to ? t.to.slice(0,6) : "Contract"}
-                  </div>
-                ))}
+              <div className="tx-list">
+                <strong>Transactions:</strong>
+                {b.txs.map((t, i) => renderTx(t, i))}
               </div>
             ) : (
               <div>No transactions</div>
             )}
           </div>
-          {idx < blocks.length - 1 && (
-            <div style={{ margin: "0 10px", fontSize: "24px", color: "#4caf50" }}>➡️</div>
-          )}
+          {idx < blocks.length - 1 && <div className="arrow">➡️</div>}
         </React.Fragment>
       ))}
     </div>

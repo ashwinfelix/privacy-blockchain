@@ -111,16 +111,33 @@ app.post('/api/send-ciphertext', async (req, res) => {
     const { ciphertextHex } = req.body;
     if (!ciphertextHex) return res.status(400).json({ ok: false, error: 'ciphertextHex missing' });
 
-    const signer = provider.getSigner(0);
+    const accounts = await provider.listAccounts();
+    // pick random account to simulate different senders
+    const randomIndex = Math.floor(Math.random() * accounts.length);
+    const signer = provider.getSigner(randomIndex);
+
     const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
     const hex = ciphertextHex.startsWith('0x') ? ciphertextHex : '0x' + ciphertextHex;
-    const tx = await contract.store(ethers.utils.arrayify(fixHex(hex)), { gasLimit: 3000000 });
+
+    const tx = await contract.store(
+      ethers.utils.arrayify(fixHex(hex)),
+      { gasLimit: 3000000 }
+    );
     const receipt = await tx.wait();
-    res.json({ ok: true, txHash: receipt.transactionHash, blockNumber: receipt.blockNumber });
+
+    res.json({
+      ok: true,
+      txHash: receipt.transactionHash,
+      blockNumber: receipt.blockNumber,
+      from: accounts[randomIndex],       // expose signer
+      to: CONTRACT_ADDRESS,              // contract address
+      ciphertextHex: hex                 // expose ciphertext for frontend
+    });
   } catch (e) {
     res.status(500).json({ ok: false, error: e.message });
   }
 });
+
 
 const port = process.env.PORT || 4000;
 app.listen(port, () => console.log(`Server running on ${port}`));

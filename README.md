@@ -36,7 +36,7 @@ Copy the deployed contract address into your .env file.
 4. Backend setup
 In the root folder:
 cd server
-npm run server
+npm run dev
 Runs Express API on http://localhost:4000
 
 5. Frontend setup

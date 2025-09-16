@@ -1,0 +1,82 @@
+.visualizer {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding: 20px 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: transparent;
+  scroll-behavior: smooth;
+  align-items: center;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #007bff transparent; /* blue thumb */
+}
+
+/* Webkit browsers: Chrome, Edge, Safari */
+.visualizer::-webkit-scrollbar {
+  height: 8px;
+}
+
+.visualizer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.visualizer::-webkit-scrollbar-thumb {
+  background-color: #007bff; /* blue thumb */
+  border-radius: 4px;
+}
+
+.visualizer::-webkit-scrollbar-thumb:hover {
+  background-color: #3399ff; /* lighter blue on hover */
+}
+
+
+.block-card {
+  flex: 0 0 auto;
+  border: 2px solid var(--accent-green);
+  border-radius: 8px;
+  padding: 15px;
+  min-width: 250px;
+  text-align: left;
+  background-color: #2b2b2b;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+.block-card strong {
+  color: white;
+}
+
+.transaction-list {
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+.arrow {
+  font-size: 24px;
+  color: var(--accent-green);
+  flex: 0 0 auto;       /* prevent shrinking */
+  align-self: center;    /* vertically center between blocks */
+}
+
+.tx-list {
+  margin-top: 8px;
+}
+
+.tx-item {
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: 6px;
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.tx-item strong {
+  color: var(--accent-blue);
+}
